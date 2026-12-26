@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CashFlowBoard 2027 — Freelancer Cash Flow, Tax Reserve &amp; Debt Payoff Board</title>
+<meta name="description" content="Free offline board for US freelancers and 1099 side-hustlers: plan 2027 income, reserve 25% for quarterly estimated taxes, track fixed bills and subscriptions, and pay down debt. No signup, no subscription — your data stays in your browser.">
+<meta name="keywords" content="freelancer budget 2027, tax reserve, quarterly estimated taxes, 1099 cash flow planner, debt payoff board, self-employed money manager, offline budget app, no subscription finance tool">
+<meta name="author" content="CashFlowBoard 2027">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://dragoevertonenrico-cloud.github.io/cashflowboard-2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CashFlowBoard 2027">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://dragoevertonenrico-cloud.github.io/cashflowboard-2027/">
+<meta property="og:title" content="CashFlowBoard 2027 — Freelancer Cash Flow &amp; Tax Reserve Board">
+<meta property="og:description" content="Plan 2027 income, reserve 25% for quarterly estimated taxes, track fixed bills and pay off debt — offline, private, zero subscriptions.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CashFlowBoard 2027 — Freelancer Cash Flow &amp; Tax Reserve Board">
+<meta name="twitter:description" content="2027 money board for US freelancers: income, tax reserves, bills and debt payoff. Offline, no subscription.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --indigo:#6366f1;--emerald:#10b981;--amber:#f59e0b;--red:#ef4444;
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{--bg:#0b0f17;--panel:#121826;--panel2:#161f31;--line:#27344b;--text:#eef2fa;--muted:#9aa8c4;--label:#b6c3da;--topbar:rgba(11,15,23,.9);--shadow:0 12px 32px rgba(0,0,0,.5)}
+html[data-theme="light"]{--bg:#f4f6fb;--panel:#ffffff;--panel2:#eef2f9;--line:#d7dfec;--text:#0b1424;--muted:#525d75;--label:#3b4658;--topbar:rgba(255,255,255,.92);--shadow:0 10px 26px rgba(15,23,42,.12)}
+html{color-scheme:dark}
+html[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,p{margin:0}
+h1,h3,button{letter-spacing:-.005em}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--topbar);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--emerald))}
+.brand h1{font-size:15.5px;font-weight:700;letter-spacing:-.015em;white-space:nowrap}
+.tagline{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11.5px;font-weight:500;color:var(--label);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--panel)}
+.pill.on{color:var(--emerald);border-color:color-mix(in srgb,var(--emerald) 45%,var(--line))}
+.pill.hide{visibility:hidden}
+
+/* ---------- controls ---------- */
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13.5px;outline:none}
+.ctl:focus-visible{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
+.btn:hover{border-color:color-mix(in srgb,var(--indigo) 55%,var(--line));background:var(--panel2)}
+.btn:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.btn.primary{background:linear-gradient(135deg,var(--indigo),#7c74f7);border-color:transparent;color:#fff;font-weight:600}
+.btn.primary:hover{background:linear-gradient(135deg,#7278f5,#8f88fa)}
+.btn.ghost{background:transparent;color:var(--label)}
+.btn.ghost:hover{background:var(--panel2)}
+.btn.danger:hover{border-color:var(--red);color:var(--red)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px 2px}
+.toolgroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rate{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--label);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:0 4px 0 10px}
+.rate input{width:52px;background:transparent;border:0;text-align:right;padding:7px 4px;outline:none;font-family:var(--mono)}
+
+/* ---------- KPI bar ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:11px;padding:14px 18px 0}
+.kpi{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:12px 14px 13px;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--accent,var(--indigo))}
+.kpi h2{font-size:11px;font-weight:600;letter-spacing:.085em;text-transform:uppercase;color:var(--label);display:flex;align-items:center;gap:6px}
+.kpi h2 b{font-weight:700;color:var(--accent,var(--indigo));font-family:var(--mono)}
+.kpi-val{font-size:23px;font-weight:700;margin:7px 0 3px;font-family:var(--mono);letter-spacing:-.03em}
+.kpi-sub{font-size:11.5px;color:var(--muted)}
+.kpi.income{--accent:var(--indigo)}
+.kpi.tax{--accent:var(--amber)}
+.kpi.bills{--accent:#818cf8}
+.kpi.debt{--accent:var(--red)}
+.kpi.safe{--accent:var(--emerald)}
+.kpi.safe .kpi-val{color:var(--emerald)}
+.badge{display:inline-block;margin-top:5px;font-size:11px;font-family:var(--mono);color:var(--amber);border:1px dashed color-mix(in srgb,var(--amber) 50%,var(--line));border-radius:6px;padding:2px 6px}
+.bar{height:5px;border-radius:99px;background:color-mix(in srgb,var(--muted) 22%,transparent);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--emerald);transition:width .3s}
+
+/* ---------- board ---------- */
+.board-wrap{padding:14px 18px 26px;overflow-x:auto}
+.board{display:grid;grid-template-columns:repeat(5,minmax(248px,1fr));gap:12px;min-width:1000px}
+.col{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-height:340px;transition:.15s}
+.col.over{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.col-head{padding:11px 12px 9px;border-bottom:1px solid var(--line)}
+.col-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600}
+.dot{width:7px;height:7px;border-radius:99px;background:var(--accent);flex:none}
+.col-head .count{font-size:11px;color:var(--label);font-family:var(--mono);border:1px solid var(--line);border-radius:99px;padding:1px 6px;margin-left:auto}
+.col-total{font-size:11.5px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+.cards{list-style:none;margin:0;padding:9px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 10px;cursor:grab;transition:.15s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.card:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.card.dragging{opacity:.4}
+.card-top{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.card-title{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.card-amt{font-family:var(--mono);font-size:13px;font-weight:700;white-space:nowrap;color:var(--accent)}
+.card-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.chip{font-size:10.5px;font-family:var(--mono);color:var(--label);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.chip.alt{color:var(--indigo);border-style:dashed}
+.card-note{font-size:11.5px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.card-actions{display:flex;gap:5px;margin-top:9px;opacity:.6;transition:.15s}
+.card:hover .card-actions,.card:focus-within .card-actions{opacity:1}
+.mini{flex:none;background:transparent;border:1px solid var(--line);border-radius:7px;font-size:11.5px;color:var(--label);padding:3px 7px;cursor:pointer}
+.mini:hover{color:var(--text);border-color:var(--indigo)}
+.mini.grow{flex:1}
+.mini.del:hover{color:var(--red);border-color:var(--red)}
+.empty{margin:auto;text-align:center;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:14px 10px;width:100%}
+.quick{display:flex;gap:6px;padding:9px;border-top:1px solid var(--line)}
+.quick input{min-width:0}
+.quick input[type=text]{flex:1}
+.quick input[type=number]{width:82px;font-family:var(--mono)}
+.hide-col{display:none}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(4,7,13,.66);backdrop-filter:blur(4px)}
+.modal[hidden]{display:none}
+.dialog{width:min(580px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.dialog h3{font-size:15.5px;font-weight:700;letter-spacing:-.015em;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--label)}
+.field input,.field select,.field textarea{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13.5px;outline:none;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.2)}
+.field textarea{resize:vertical;min-height:64px}
+.hint{font-size:11.5px;color:var(--muted)}
+.dialog-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.split{background:color-mix(in srgb,var(--emerald) 14%,transparent);border:1px solid color-mix(in srgb,var(--emerald) 45%,var(--line));color:var(--emerald);border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.split:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- license / pro ---------- */
+.license-btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(16,185,129,.14));border:1px solid color-mix(in srgb,var(--indigo) 42%,var(--line));border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
+.license-btn:hover{border-color:var(--indigo);background:linear-gradient(135deg,rgba(99,102,241,.3),rgba(16,185,129,.2))}
+.license-btn:focus-visible{outline:2px solid var(--indigo);outline-offset:1px}
+.tier-dot{width:7px;height:7px;border-radius:99px;flex:none;background:var(--amber)}
+.tier-dot.starter{background:var(--indigo);box-shadow:0 0 8px rgba(99,102,241,.9)}
+.tier-dot.pro{background:var(--emerald);box-shadow:0 0 8px rgba(16,185,129,.9)}
+.status{font-size:12.5px;color:var(--label);margin-bottom:9px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{display:flex;flex-direction:column;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.plan.featured{border-color:color-mix(in srgb,var(--emerald) 45%,var(--line))}
+.plan h4{margin:0;font-size:13px;font-weight:700}
+.plan .price{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:-.03em}
+.plan .price s{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+.plan ul{margin:0;padding-left:15px;display:grid;gap:3px;font-size:11.5px;color:var(--muted)}
+.plan .buy{display:block;text-align:center;text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text);margin-top:auto}
+.plan .buy:hover{border-color:var(--indigo)}
+.plan .buy.pro{background:linear-gradient(135deg,var(--emerald),#34d399);border-color:transparent;color:#04231a}
+.keyrow{display:flex;gap:8px}
+.keyrow input{flex:1;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- toast / footer ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:80;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:500;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.22s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;padding:14px 18px 26px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer a{color:var(--indigo);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:760px){
+  .topbar{padding:10px 14px}
+  .brand h1{font-size:14px}
+  .tagline{white-space:normal}
+  .kpis,.toolbar,.board-wrap,footer{padding-left:14px;padding-right:14px}
+  .kpi-val{font-size:20px}
+  .grid2,.plans{grid-template-columns:1fr}
+  .board{scroll-snap-type:x proximity}
+  .col{scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">CF</div>
+    <div>
+      <h1>CashFlowBoard 2027</h1>
+      <p class="tagline">Freelance income, tax reserves, bills &amp; debt — offline, in one board.</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <label class="sr" for="monthSel">Board month</label>
+    <select id="monthSel" class="ctl" title="Filter the board by month"></select>
+    <span class="pill hide" id="savePill" role="status" aria-live="polite">Saved locally</span>
+    <button id="licenseBtn" class="license-btn" type="button" aria-haspopup="dialog" title="License, pro features &amp; free trial status">
+      <span class="tier-dot" id="tierDot" aria-hidden="true"></span><span id="licenseLabel">License / Pro</span>
+    </button>
+    <button id="themeBtn" class="btn" type="button" aria-pressed="false">Light mode</button>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" aria-label="2027 key metrics">
+    <article class="kpi income">
+      <h2>Gross Income</h2>
+      <p class="kpi-val num" id="kGross">$0</p>
+      <p class="kpi-sub" id="kGrossSub">2027 scope</p>
+    </article>
+    <article class="kpi tax">
+      <h2>Tax Reserve <b id="kRate">25%</b></h2>
+      <p class="kpi-val num" id="kTax">$0</p>
+      <p class="kpi-sub" id="kTaxSub">reserved $0</p>
+      <span class="badge" id="kIrs"></span>
+    </article>
+    <article class="kpi bills">
+      <h2>Fixed Bills &amp; Subs</h2>
+      <p class="kpi-val num" id="kBills">$0</p>
+      <p class="kpi-sub" id="kBillsSub">0 line items</p>
+    </article>
+    <article class="kpi debt">
+      <h2>Debt Payoff</h2>
+      <p class="kpi-val num" id="kDebt">$0</p>
+      <p class="kpi-sub" id="kDebtSub">nothing tracked</p>
+      <div class="bar" aria-hidden="true"><i id="kDebtBar" style="width:0%"></i></div>
+    </article>
+    <article class="kpi safe">
+      <h2>Safe-to-Spend</h2>
+      <p class="kpi-val num" id="kSafe">$0</p>
+      <p class="kpi-sub" id="kSafeSub">after tax, bills &amp; debt</p>
+    </article>
+  </section>
+
+  <section class="toolbar" aria-label="Board tools">
+    <div class="toolgroup">
+      <label class="sr" for="search">Search cards</label>
+      <input id="search" class="ctl" type="search" placeholder="Search title or notes…" style="width:210px">
+      <label class="sr" for="colSel">Filter by column</label>
+      <select id="colSel" class="ctl" title="Filter by column"></select>
+      <label class="rate" for="taxRate">Tax %
+        <input id="taxRate" type="number" min="0" max="60" step="1" value="25" aria-label="Tax reserve percentage">
+      </label>
+    </div>
+    <div class="toolgroup">
+      <button class="btn primary" id="newBtn" type="button">+ New card</button>
+      <button class="btn" id="jsonBtn" type="button">Export JSON</button>
+      <button class="btn" id="csvBtn" type="button">Export CSV</button>
+      <button class="btn" id="importBtn" type="button">Import</button>
+      <button class="btn ghost danger" id="resetBtn" type="button">Reset demo</button>
+    </div>
+  </section>
+
+  <div class="board-wrap">
+    <section class="board" id="board" aria-label="Money board"></section>
+  </div>
+</main>
+
+<footer>
+  <span>Everything lives in your browser (localStorage). Nothing is uploaded, no account, no subscription.</span>
+  <span>Also using <a href="https://payhip.com/QuickBoardStudio" target="_blank" rel="noopener">QuickBoard</a> for client work? Try the <a href="https://dragoevertonenrico-cloud.github.io/quickboard-demo/" target="_blank" rel="noopener">live demo</a>.</span>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <form class="dialog" id="cardForm" novalidate>
+    <h3 id="modalTitle">New card</h3>
+    <div class="field">
+      <label for="fTitle">Title</label>
+      <input id="fTitle" type="text" required maxlength="90" placeholder="e.g. Client Retainer — Northwind Studio">
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="fAmount">Amount ($)</label>
+        <input id="fAmount" type="number" step="0.01" min="0" placeholder="2400">
+      </div>
+      <div class="field">
+        <label for="fCol">Type / Column</label>
+        <select id="fCol"></select>
+      </div>
+      <div class="field">
+        <label for="fDue">Due date</label>
+        <input id="fDue" type="date">
+      </div>
+      <div class="field">
+        <label for="fFreq">Frequency</label>
+        <select id="fFreq">
+          <option value="one">One-time</option>
+          <option value="monthly">Monthly</option>
+          <option value="quarterly">Quarterly</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fMonth">Month</label>
+        <select id="fMonth"></select>
+      </div>
+      <div class="field" id="paidWrap">
+        <label for="fPaid" id="paidLabel">Already paid down ($)</label>
+        <input id="fPaid" type="number" step="0.01" min="0" placeholder="0">
+      </div>
+    </div>
+    <div class="field">
+      <label for="fNotes">Notes</label>
+      <textarea id="fNotes" maxlength="240" placeholder="Invoice #, client, APR, reminders…"></textarea>
+    </div>
+    <p class="hint" id="splitWrap" hidden>
+      <button class="split" id="splitBtn" type="button">Set aside 25% for tax</button>
+    </p>
+    <div class="dialog-actions">
+      <button class="btn ghost danger" type="button" id="deleteBtn" style="margin-right:auto" hidden>Delete card</button>
+      <button class="btn ghost" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn primary" type="submit">Save card</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="licenseModal" hidden role="dialog" aria-modal="true" aria-labelledby="licTitle">
+  <div class="dialog">
+    <h3 id="licTitle">CashFlowBoard 2027 — License</h3>
+    <p class="status" id="licStatus">Free daily trial.</p>
+    <div class="bar" aria-hidden="true"><i id="licMeter" style="width:0%"></i></div>
+
+    <div class="plans" style="margin-top:16px">
+      <section class="plan">
+        <h4>Starter</h4>
+        <p class="price">$2.99 <s>$4.99</s></p>
+        <ul>
+          <li>Unlimited cards &amp; daily edits</li>
+          <li>JSON &amp; CSV export</li>
+          <li>Lifetime license, fully offline</li>
+        </ul>
+        <a class="buy" href="https://payhip.com/b/VnLvR" target="_blank" rel="noopener">Get Starter — $2.99</a>
+      </section>
+      <section class="plan featured">
+        <h4>Pro</h4>
+        <p class="price">$9.99</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Priority email support</li>
+          <li>Early access to new boards</li>
+        </ul>
+        <a class="buy pro" href="https://payhip.com/b/NGkP7" target="_blank" rel="noopener">Get Pro — $9.99</a>
+      </section>
+    </div>
+
+    <div class="field" style="margin-top:16px">
+      <label for="licKey">License key</label>
+      <div class="keyrow">
+        <input id="licKey" type="text" placeholder="CFB-PRO-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="24">
+        <button class="btn primary" id="licActivate" type="button">Activate</button>
+      </div>
+      <p class="hint">Your key is in the Payhip receipt email. Format: <b>CFB-STR-…</b> or <b>CFB-PRO-…</b> — activated locally, no account needed.</p>
+    </div>
+
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" id="licRemove" hidden>Remove license</button>
+      <button class="btn" type="button" id="licClose">Continue on trial</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- config & state ---------- */
+  var KEY = "cfb2027.v1";
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var FREQ = { one: "One-time", monthly: "Monthly", quarterly: "Quarterly" };
+  var COLS = [
+    { id: "income", name: "Income In",            accent: "var(--indigo)",  hint: "Invoices & retainers landing in 2027" },
+    { id: "tax",    name: "Tax Reserve",          accent: "var(--amber)",   hint: "Set-asides for IRS estimated taxes" },
+    { id: "bill",   name: "Bills & Subscriptions",accent: "#818cf8",        hint: "Fixed monthly & quarterly costs" },
+    { id: "debt",   name: "Debt Payoff",          accent: "var(--red)",     hint: "Balances to clear in 2027" },
+    { id: "goal",   name: "2027 Goals / Runway",  accent: "var(--emerald)", hint: "Runway, savings & big-ticket goals" }
+  ];
+  var state = {
+    theme: "dark", taxRate: 25, month: "all", col: "all", q: "", cards: [],
+    license: { key: "", tier: "free", since: "" },
+    trial: { day: "", uses: 0 },
+    nudged: ""
+  };
+  var editingId = null;
+
+  /* ---------- helpers ---------- */
+  function $(s) { return document.querySelector(s); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function usd(v) {
+    var n = Number(v) || 0, d = Math.abs(n % 1) > 0.004 ? 2 : 0;
+    return n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function pct(v) { return Math.round((isFinite(v) ? v : 0) * 100) + "%"; }
+  function colMeta(id) { for (var i = 0; i < COLS.length; i++) if (COLS[i].id === id) return COLS[i]; return COLS[0]; }
+  function uid() { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function shortDate(iso) {
+    var p = String(iso || "").split("-"); if (p.length !== 3) return iso;
+    return MONTHS[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10);
+  }
+
+  /* ---------- recurrence model ---------- */
+  function occ(c) {
+    if (c.freq === "monthly") return 12 - c.month + 1;
+    if (c.freq === "quarterly") return Math.floor((12 - c.month) / 3) + 1;
+    return 1;
+  }
+  function occursIn(c, m) {
+    if (c.freq === "one") return c.month === m;
+    if (c.freq === "monthly") return m >= c.month;
+    return m >= c.month && (m - c.month) % 3 === 0;
+  }
+  /* debt holds a balance (not a flow); everything else scales with recurrence */
+  function valueOf(c) {
+    if (c.col === "debt") return c.amount;
+    return state.month === "all" ? c.amount * occ(c) : c.amount;
+  }
+
+  /* ---------- demo data ---------- */
+  function demoCards() {
+    return [
+      { id: uid(), title: "Client Retainer — Northwind Studio", amount: 2400, col: "income", month: 1, freq: "monthly", due: "2027-01-05", paid: 0, notes: "2 clients on retainer, net-15 terms." },
+      { id: uid(), title: "Q1 Estimated Tax Set-Aside", amount: 1800, col: "tax", month: 3, freq: "quarterly", due: "2027-04-15", paid: 0, notes: "IRS 1040-ES, 25% of Q1 invoices." },
+      { id: uid(), title: "Figma + Adobe Creative Stack", amount: 54.99, col: "bill", month: 1, freq: "monthly", due: "2027-01-08", paid: 0, notes: "Design tooling, renews on the 8th." },
+      { id: uid(), title: "Chase Ink Credit Card Payoff", amount: 3200, col: "debt", month: 1, freq: "one", due: "2027-06-30", paid: 900, notes: "High-APR balance — attack with Q2 surplus." },
+      { id: uid(), title: "Emergency Runway Fund", amount: 500, col: "goal", month: 1, freq: "monthly", due: "2027-12-31", paid: 1500, notes: "Target: 6 months of expenses." }
+    ];
+  }
+
+  /* ---------- persistence ---------- */
+  var pill = $("#savePill"), pillTimer = null;
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        theme: state.theme, taxRate: state.taxRate, cards: state.cards,
+        license: state.license, trial: state.trial, nudged: state.nudged
+      }));
+      pill.classList.remove("hide");
+      clearTimeout(pillTimer);
+      pillTimer = setTimeout(function () { pill.classList.add("hide"); }, 1600);
+    } catch (e) { toast("Could not save locally"); }
+  }
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+    if (raw) {
+      try {
+        var d = JSON.parse(raw) || {};
+        state.theme = d.theme === "light" ? "light" : "dark";
+        state.taxRate = Math.min(60, Math.max(0, num(d.taxRate) || 25));
+        state.cards = Array.isArray(d.cards) ? d.cards.map(normalize).filter(Boolean) : demoCards();
+        /* license & trial — absent in older saves, so defaults keep old data working */
+        var lic = d.license && typeof d.license === "object" ? d.license : {};
+        var lkey = String(lic.key || "").toUpperCase();
+        state.license = {
+          key: KEY_RE.test(lkey) ? lkey : "",
+          tier: ["starter", "pro"].indexOf(lic.tier) > -1 ? lic.tier : "free",
+          since: String(lic.since || "")
+        };
+        if (!state.license.key) state.license.tier = "free";
+        var tr = d.trial && typeof d.trial === "object" ? d.trial : {};
+        state.trial = { day: String(tr.day || ""), uses: Math.max(0, Math.floor(num(tr.uses))) };
+        state.nudged = String(d.nudged || "");
+      } catch (e) { state.cards = demoCards(); }
+    } else {
+      state.cards = demoCards();
+    }
+  }
+  function normalize(c) {
+    if (!c || typeof c !== "object") return null;
+    var col = ["income", "tax", "bill", "debt", "goal"].indexOf(c.col) > -1 ? c.col : "income";
+    return {
+      id: c.id || uid(),
+      title: String(c.title || "Untitled card").slice(0, 90),
+      amount: Math.max(0, num(c.amount)),
+      col: col,
+      month: Math.min(12, Math.max(1, parseInt(c.month, 10) || 1)),
+      freq: FREQ[c.freq] ? c.freq : "one",
+      due: /^\d{4}-\d{2}-\d{2}$/.test(c.due) ? c.due : "",
+      paid: Math.max(0, num(c.paid)),
+      notes: String(c.notes || "").slice(0, 240)
+    };
+  }
+
+  /* ---------- toast ---------- */
+  var toastEl = $("#toast"), toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 2200);
+  }
+
+  /* ---------- filtering ---------- */
+  function visibleCards() {
+    var q = state.q.trim().toLowerCase();
+    return state.cards.filter(function (c) {
+      if (state.col !== "all" && c.col !== state.col) return false;
+      if (state.month !== "all" && !occursIn(c, state.month)) return false;
+      if (q && (c.title + " " + c.notes).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    }).sort(function (a, b) {
+      if (a.month !== b.month) return a.month - b.month;
+      return (a.due || "9999").localeCompare(b.due || "9999") || a.title.localeCompare(b.title);
+    });
+  }
+
+  /* ---------- KPIs ---------- */
+  function nextIrsDue() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var slots = [[4, 15, "Q1"], [6, 15, "Q2"], [9, 15, "Q3"], [1, 15, "Q4"]];
+    for (var i = 0; i < slots.length; i++) {
+      var d = new Date(slots[i][0] >= 1 && slots[i][0] < 4 ? year + 1 : year, slots[i][0] - 1, slots[i][1]);
+      if (d >= now) return MONTHS[slots[i][0] - 1] + " " + slots[i][1] + ", " + d.getFullYear() + " (" + slots[i][2] + ")";
+    }
+    return "Apr 15, " + (year + 1) + " (Q1)";
+  }
+
+  function renderKpis() {
+    var cards = visibleCards();
+    var income = 0, reserved = 0, bills = 0, billsCount = 0, balance = 0, paidAmt = 0, origAmt = 0;
+
+    cards.forEach(function (c) {
+      var v = valueOf(c);
+      if (c.col === "income") income += v;
+      else if (c.col === "tax") reserved += v;
+      else if (c.col === "bill") { bills += v; billsCount++; }
+      else if (c.col === "debt") { balance += c.amount; paidAmt += c.paid; origAmt += c.amount + c.paid; }
+    });
+
+    var taxTarget = income * (state.taxRate / 100);
+    var safe = income - taxTarget - bills - balance;
+    var scopeLabel = state.month === "all" ? "full 2027" : MONTHS[state.month - 1] + " 2027";
+
+    $("#kGross").textContent = usd(income);
+    $("#kGrossSub").textContent = scopeLabel + " · " + usd(income / 12) + "/mo avg";
+    $("#kRate").textContent = state.taxRate + "%";
+    $("#kTax").textContent = usd(taxTarget);
+    $("#kTaxSub").textContent = "reserved " + usd(reserved) + " · " + (taxTarget > 0 ? pct(Math.min(1, reserved / taxTarget)) + " funded" : "no target");
+    $("#kIrs").textContent = "Next IRS est. due " + nextIrsDue();
+    $("#kBills").textContent = usd(bills);
+    $("#kBillsSub").textContent = billsCount + (billsCount === 1 ? " line item" : " line items") + " · " + usd(bills / 12) + "/mo";
+    $("#kDebt").textContent = usd(balance);
+    $("#kDebtSub").textContent = origAmt > 0 ? usd(paidAmt) + " paid of " + usd(origAmt) + " (" + pct(paidAmt / origAmt) + ")" : "nothing tracked";
+    $("#kDebtBar").style.width = (origAmt > 0 ? Math.round((paidAmt / origAmt) * 100) : 0) + "%";
+    $("#kSafe").textContent = usd(safe);
+    $("#kSafeSub").textContent = income > 0 ? pct(safe / income) + " of gross · after tax, bills & debt" : "after tax, bills & debt";
+  }
+
+  /* ---------- board ---------- */
+  function progress(c) {
+    var total = c.amount + c.paid;
+    if (total <= 0) return "";
+    var p = Math.round(Math.min(1, c.paid / total) * 100);
+    return '<div class="bar" aria-hidden="true"><i style="width:' + p + '%"></i></div>' +
+      '<p class="kpi-sub">' + (c.col === "debt" ? usd(c.amount) + " left" : usd(c.paid) + " saved") + " · " + p + "%</p>";
+  }
+
+  function cardHTML(c) {
+    var m = colMeta(c.col);
+    var h = '<li class="card" draggable="true" tabindex="0" role="listitem" data-id="' + c.id + '" data-col="' + c.col + '" ' +
+      'style="--accent:' + m.accent + '" aria-label="' + esc(c.title) + ", " + usd(c.amount) + ', in ' + esc(m.name) + '. Arrow keys move it between columns.">' +
+      '<div class="card-top"><span class="card-title">' + esc(c.title) + '</span><span class="card-amt">' + usd(c.amount) + "</span></div>" +
+      '<div class="card-meta"><span class="chip">' + FREQ[c.freq] + "</span>" +
+      (c.due ? '<span class="chip">' + esc(shortDate(c.due)) + "</span>" : "") +
+      '<span class="chip">' + MONTHS[c.month - 1] + "</span>" +
+      (state.month === "all" && c.freq !== "one" && c.col !== "debt" ? '<span class="chip alt">×' + occ(c) + "/yr</span>" : "") +
+      "</div>" +
+      (c.notes ? '<p class="card-note">' + esc(c.notes) + "</p>" : "") +
+      (c.col === "debt" || c.col === "goal" ? progress(c) : "") +
+      '<div class="card-actions">' +
+      '<button class="mini" type="button" data-act="left" aria-label="Move left">←</button>' +
+      '<button class="mini" type="button" data-act="right" aria-label="Move right">→</button>' +
+      '<button class="mini grow" type="button" data-act="edit">Edit</button>' +
+      '<button class="mini del" type="button" data-act="del" aria-label="Delete card">✕</button>' +
+      "</div></li>";
+    return h;
+  }
+
+  function colHTML(col, cards) {
+    var total = 0;
+    cards.forEach(function (c) { total += valueOf(c); });
+    var list = cards.length
+      ? cards.map(cardHTML).join("")
+      : '<div class="empty">' + (state.col !== "all" && state.col !== col.id ? "Hidden by filter" :
+          "No cards here. Drop one in, or quick-add below.") + "</div>";
+    return '<section class="col" data-col="' + col.id + '" style="--accent:' + col.accent + '" ' +
+      'aria-label="' + col.name + ' column">' +
+      '<header class="col-head"><div class="col-title"><span class="dot"></span>' + col.name +
+      '<span class="count">' + cards.length + "</span></div>" +
+      '<p class="col-total">' + usd(total) + (col.id === "debt" ? " outstanding" : (state.month === "all" ? " / yr" : " / " + MONTHS[state.month - 1])) + "</p>" +
+      '<p class="col-total">' + col.hint + "</p></header>" +
+      '<ul class="cards" role="list">' + list + "</ul>" +
+      '<form class="quick" data-col="' + col.id + '">' +
+      '<input type="text" name="title" placeholder="Quick add…" aria-label="New card title in ' + col.name + '" maxlength="90">' +
+      '<input type="number" name="amount" step="0.01" min="0" placeholder="0" aria-label="New card amount in ' + col.name + '">' +
+      '<button class="btn" type="submit">Add</button></form></section>';
+  }
+
+  function render() {
+    var cards = visibleCards();
+    var board = $("#board");
+    board.innerHTML = COLS.map(function (col) {
+      return colHTML(col, cards.filter(function (c) {
+        if (c.col !== col.id) return false;
+        return state.col === "all" || state.col === col.id;
+      }));
+    }).join("");
+    renderKpis();
+  }
+
+  /* ---------- actions ---------- */
+  function moveTo(id, col) {
+    var c = state.cards.filter(function (x) { return x.id === id; })[0];
+    if (!c || c.col === col) return;
+    c.col = col;
+    save(); render();
+    toast("Moved to " + colMeta(col).name);
+  }
+  function shift(id, dir) {
+    var c = state.cards.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    var i = COLS.map(function (x) { return x.id; }).indexOf(c.col) + dir;
+    if (i < 0 || i >= COLS.length) return;
+    moveTo(id, COLS[i].id);
+    var el = document.querySelector('.card[data-id="' + id + '"]');
+    if (el) el.focus();
+  }
+  function moveInScope(id, dir) {
+    /* when a column filter is active, ← → jump between visible columns */
+    var ids = COLS.filter(function (c) { return state.col === "all" || c.id === state.col; }).map(function (c) { return c.id; });
+    var c = state.cards.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    var i = ids.indexOf(c.col);
+    if (i === -1) { shift(id, dir); return; }
+    var target = ids[i + dir];
+    if (!target) return;
+    moveTo(id, target);
+    var el = document.querySelector('.card[data-id="' + id + '"]');
+    if (el) el.focus();
+  }
+  function removeCard(id) {
+    var c = state.cards.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    if (!confirm('Delete "' + c.title + '"? This cannot be undone.')) return;
+    state.cards = state.cards.filter(function (x) { return x.id !== id; });
+    save(); render(); countEdit(); toast("Card deleted");
+  }
+
+  /* ---------- modal ---------- */
+  var modal = $("#modal"), form = $("#cardForm"), splitWrap = $("#splitWrap"), splitBtn = $("#splitBtn");
+  var paidWrap = $("#paidWrap"), paidLabel = $("#paidLabel"), lastFocus = null;
+
+  function fillSelect(el, items, value) {
+    el.innerHTML = items.map(function (o) {
+      return '<option value="' + o.v + '"' + (o.v === value ? " selected" : "") + ">" + esc(o.t) + "</option>";
+    }).join("");
+  }
+  function syncPaidField() {
+    var col = $("#fCol").value;
+    var show = col === "debt" || col === "goal";
+    paidWrap.style.display = show ? "" : "none";
+    paidLabel.textContent = col === "goal" ? "Already saved ($)" : "Already paid down ($)";
+    splitWrap.hidden = col !== "income";
+    if (col === "income") {
+      var amt = num($("#fAmount").value);
+      splitBtn.disabled = amt <= 0;
+      splitBtn.textContent = "Set aside " + state.taxRate + "% for tax (" + usd(amt * state.taxRate / 100) + ")";
+    }
+  }
+  function openModal(card) {
+    editingId = card ? card.id : null;
+    $("#modalTitle").textContent = card ? "Edit card" : "New card";
+    $("#fTitle").value = card ? card.title : "";
+    $("#fAmount").value = card ? card.amount : "";
+    $("#fCol").value = card ? card.col : (state.col !== "all" ? state.col : "income");
+    $("#fDue").value = card ? card.due : "";
+    $("#fFreq").value = card ? card.freq : "one";
+    $("#fMonth").value = String(card ? card.month : (state.month === "all" ? 1 : state.month));
+    $("#fPaid").value = card ? card.paid : "";
+    $("#fNotes").value = card ? card.notes : "";
+    $("#deleteBtn").hidden = !card;
+    syncPaidField();
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    $("#fTitle").focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    editingId = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function submitForm(e) {
+    e.preventDefault();
+    var title = $("#fTitle").value.trim();
+    if (!title) { toast("Add a title first"); $("#fTitle").focus(); return; }
+    var data = {
+      title: title,
+      amount: num($("#fAmount").value),
+      col: $("#fCol").value,
+      due: $("#fDue").value,
+      freq: $("#fFreq").value,
+      month: parseInt($("#fMonth").value, 10) || 1,
+      paid: num($("#fPaid").value),
+      notes: $("#fNotes").value.trim()
+    };
+    if (editingId) {
+      state.cards = state.cards.map(function (c) { return c.id === editingId ? normalize(Object.assign({}, c, data)) : c; });
+      save(); closeModal(); render(); countEdit(); toast("Card updated");
+    } else {
+      var fresh = normalize(Object.assign({ id: uid() }, data));
+      state.cards.push(fresh);
+      save(); closeModal(); render(); countEdit(); toast("Card added");
+    }
+  }
+
+  /* ---------- import / export ---------- */
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 800);
+  }
+  function exportJSON() {
+    download("cashflowboard-2027.json",
+      JSON.stringify({ app: "CashFlowBoard 2027", exported: new Date().toISOString(), taxRate: state.taxRate, cards: state.cards }, null, 2),
+      "application/json");
+    toast("JSON exported");
+  }
+  function exportCSV() {
+    var head = ["title", "type", "amount", "frequency", "month", "due_date", "paid", "notes"];
+    var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var rows = state.cards.map(function (c) {
+      return [c.title, c.col, c.amount, FREQ[c.freq], MONTHS[c.month - 1], c.due, c.paid, c.notes].map(q).join(",");
+    });
+    download("cashflowboard-2027.csv", [head.join(",")].concat(rows).join("\r\n"), "text/csv");
+    toast("CSV exported");
+  }
+  function importJSON(file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var data = JSON.parse(String(fr.result));
+        var cards = Array.isArray(data) ? data : data.cards;
+        if (!Array.isArray(cards)) throw new Error("bad shape");
+        var clean = cards.map(normalize).filter(Boolean);
+        if (!clean.length) throw new Error("empty");
+        if (!confirm("Replace the board with " + clean.length + " imported cards?")) return;
+        state.cards = clean;
+        if (data && data.taxRate != null) $("#taxRate").value = state.taxRate = Math.min(60, Math.max(0, num(data.taxRate) || 25));
+        save(); render(); toast("Imported " + clean.length + " cards");
+      } catch (err) {
+        toast("That file is not a valid CashFlowBoard JSON export");
+      }
+    };
+    fr.onerror = function () { toast("Could not read that file"); };
+    fr.readAsText(file);
+  }
+
+  /* ---------- license, pro unlock & free daily trial ---------- */
+  var TRIAL_LIMIT = 10;
+  var KEY_RE = /^CFB-(STR|PRO)-[A-Z0-9]{4}(-[A-Z0-9]{4}){1,3}$/;
+  var TIERS = {
+    free:    { label: "Free trial", dot: "",        active: "License / Pro" },
+    starter: { label: "Starter",    dot: "starter", active: "Starter active" },
+    pro:     { label: "Pro",        dot: "pro",     active: "Pro active" }
+  };
+  var licModal = $("#licenseModal"), licLastFocus = null;
+
+  function todayKey() { return new Date().toISOString().slice(0, 10); }
+  function isPaid() { return state.license.tier === "starter" || state.license.tier === "pro"; }
+  function resetTrialDay() {
+    if (state.trial.day !== todayKey()) { state.trial.day = todayKey(); state.trial.uses = 0; }
+  }
+  function trialLeft() { return Math.max(0, TRIAL_LIMIT - state.trial.uses); }
+
+  function renderLicenseUI() {
+    resetTrialDay();
+    var paid = isPaid(), tier = TIERS[state.license.tier] || TIERS.free, left = trialLeft();
+    $("#tierDot").className = "tier-dot " + tier.dot;
+    $("#licenseLabel").textContent = tier.active;
+    $("#licenseBtn").title = paid
+      ? tier.label + " license active — unlimited cards, no daily limits"
+      : "Free trial: " + left + " of " + TRIAL_LIMIT + " card edits left today";
+    $("#licStatus").textContent = paid
+      ? tier.label + " license active since " + (state.license.since || "today") + ". Unlimited cards and edits — nothing else to do."
+      : "Free daily trial: " + left + " of " + TRIAL_LIMIT + " card edits left today. The board keeps working — this is only a gentle nudge.";
+    $("#licMeter").style.width = (paid ? 100 : Math.round(((TRIAL_LIMIT - left) / TRIAL_LIMIT) * 100)) + "%";
+    $("#licMeter").style.background = paid ? "var(--emerald)" : "var(--amber)";
+    $("#licKey").value = state.license.key || "";
+    $("#licRemove").hidden = !paid;
+  }
+
+  /* called by every write action: never blocks, only counts */
+  function countEdit() {
+    if (isPaid()) return;
+    resetTrialDay();
+    state.trial.uses++;
+    renderLicenseUI();
+    if (trialLeft() === 0 && state.nudged !== todayKey() && modal.hidden) {
+      state.nudged = todayKey();
+      save();
+      openLicense();
+      toast("Daily free edits used — the board still works.");
+    }
+  }
+
+  function openLicense() {
+    licLastFocus = document.activeElement;
+    renderLicenseUI();
+    licModal.hidden = false;
+    if (isPaid()) $("#licClose").focus();
+    else $("#licKey").focus();
+  }
+  function closeLicense() {
+    licModal.hidden = true;
+    if (licLastFocus && licLastFocus.focus) licLastFocus.focus();
+  }
+  function formatKey(el) {
+    var v = el.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 18), out = v.slice(0, 3);
+    if (v.length > 3) out += "-" + v.slice(3, 6);
+    if (v.length > 6) out += "-" + v.slice(6, 10);
+    if (v.length > 10) out += "-" + v.slice(10, 14);
+    if (v.length > 14) out += "-" + v.slice(14, 18);
+    el.value = out;
+  }
+  function activateLicense() {
+    var raw = $("#licKey").value.trim().toUpperCase();
+    if (!raw) { toast("Paste the key from your Payhip receipt"); $("#licKey").focus(); return; }
+    if (!KEY_RE.test(raw)) { toast("Invalid key — expected CFB-STR-… or CFB-PRO-…"); $("#licKey").focus(); return; }
+    state.license = { key: raw, tier: raw.slice(4, 7) === "PRO" ? "pro" : "starter", since: todayKey() };
+    save(); renderLicenseUI();
+    toast((TIERS[state.license.tier] || TIERS.free).label + " license activated — thank you!");
+  }
+  function removeLicense() {
+    if (!confirm("Remove this license from this browser? The free daily trial comes back.")) return;
+    state.license = { key: "", tier: "free", since: "" };
+    state.trial = { day: todayKey(), uses: 0 };
+    save(); renderLicenseUI(); toast("License removed from this browser");
+  }
+
+  /* ---------- wiring ---------- */
+  function initSelects() {
+    fillSelect($("#monthSel"), [{ v: "all", t: "All 2027" }].concat(MONTHS.map(function (m, i) { return { v: String(i + 1), t: m + " 2027" }; })), "all");
+    fillSelect($("#colSel"), [{ v: "all", t: "All columns" }].concat(COLS.map(function (c) { return { v: c.id, t: c.name }; })), "all");
+    fillSelect($("#fCol"), COLS.map(function (c) { return { v: c.id, t: c.name }; }), "income");
+    fillSelect($("#fMonth"), MONTHS.map(function (m, i) { return { v: String(i + 1), t: m + " 2027" }; }), "1");
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    var btn = $("#themeBtn");
+    btn.textContent = state.theme === "dark" ? "Light mode" : "Dark mode";
+    btn.setAttribute("aria-pressed", state.theme === "light" ? "true" : "false");
+  }
+
+  function bind() {
+    $("#themeBtn").addEventListener("click", function () {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(); save();
+    });
+    $("#monthSel").addEventListener("change", function (e) {
+      state.month = e.target.value === "all" ? "all" : parseInt(e.target.value, 10);
+      render();
+    });
+    $("#colSel").addEventListener("change", function (e) { state.col = e.target.value; render(); });
+    $("#search").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+    $("#taxRate").addEventListener("input", function (e) {
+      state.taxRate = Math.min(60, Math.max(0, num(e.target.value)));
+      renderKpis(); syncPaidField(); save();
+    });
+    $("#newBtn").addEventListener("click", function () { openModal(null); });
+    $("#jsonBtn").addEventListener("click", exportJSON);
+    $("#csvBtn").addEventListener("click", exportCSV);
+    $("#importBtn").addEventListener("click", function () { $("#importFile").click(); });
+    $("#importFile").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (f) importJSON(f);
+      e.target.value = "";
+    });
+    $("#resetBtn").addEventListener("click", function () {
+      if (!confirm("Replace the board with the 5 demo cards? Your current cards will be discarded.")) return;
+      state.cards = demoCards();
+      save(); render(); toast("Demo data restored");
+    });
+
+    $("#cancelBtn").addEventListener("click", closeModal);
+    $("#deleteBtn").addEventListener("click", function () {
+      var id = editingId;
+      if (!id) return;
+      closeModal();
+      removeCard(id);
+    });
+    $("#fCol").addEventListener("change", syncPaidField);
+    $("#fAmount").addEventListener("input", syncPaidField);
+    form.addEventListener("submit", submitForm);
+    modal.addEventListener("mousedown", function (e) { if (e.target === modal) closeModal(); });
+
+    /* license modal */
+    $("#licenseBtn").addEventListener("click", openLicense);
+    $("#licClose").addEventListener("click", closeLicense);
+    $("#licActivate").addEventListener("click", activateLicense);
+    $("#licRemove").addEventListener("click", removeLicense);
+    $("#licKey").addEventListener("input", function (e) { formatKey(e.target); });
+    $("#licKey").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); activateLicense(); }
+    });
+    licModal.addEventListener("mousedown", function (e) { if (e.target === licModal) closeLicense(); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (!licModal.hidden) { closeLicense(); return; }
+      if (!modal.hidden) closeModal();
+    });
+    splitBtn.addEventListener("click", function () {
+      var amt = num($("#fAmount").value);
+      if (amt <= 0) return;
+      var title = $("#fTitle").value.trim() || "Invoice";
+      var base = editingId ? state.cards.filter(function (c) { return c.id === editingId; })[0] : null;
+      var month = base ? base.month : (parseInt($("#fMonth").value, 10) || 1);
+      state.cards.push(normalize({
+        id: uid(), title: "Tax set-aside — " + title, amount: Math.round(amt * state.taxRate) / 100,
+        col: "tax", month: month, freq: base ? base.freq : "one", due: "", paid: 0,
+        notes: state.taxRate + "% of " + usd(amt) + " held back for the IRS."
+      }));
+      save(); render(); countEdit();
+      splitBtn.textContent = "Tax set-aside added";
+      splitBtn.disabled = true;
+      toast("Tax set-aside card created");
+    });
+
+    /* board: drag & drop, clicks, keyboard, quick add */
+    var board = $("#board");
+    board.addEventListener("dragstart", function (e) {
+      var card = e.target.closest(".card");
+      if (!card) return;
+      e.dataTransfer.setData("text/plain", card.dataset.id);
+      e.dataTransfer.effectAllowed = "move";
+      card.classList.add("dragging");
+    });
+    board.addEventListener("dragend", function (e) {
+      var card = e.target.closest(".card");
+      if (card) card.classList.remove("dragging");
+      Array.prototype.forEach.call(board.querySelectorAll(".col.over"), function (c) { c.classList.remove("over"); });
+    });
+    board.addEventListener("dragover", function (e) {
+      var col = e.target.closest(".col");
+      if (!col) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "move";
+      if (!col.classList.contains("over")) {
+        Array.prototype.forEach.call(board.querySelectorAll(".col.over"), function (c) { c.classList.remove("over"); });
+        col.classList.add("over");
+      }
+    });
+    board.addEventListener("dragleave", function (e) {
+      var col = e.target.closest(".col");
+      if (col && !col.contains(e.relatedTarget)) col.classList.remove("over");
+    });
+    board.addEventListener("drop", function (e) {
+      var col = e.target.closest(".col");
+      if (!col) return;
+      e.preventDefault();
+      col.classList.remove("over");
+      moveTo(e.dataTransfer.getData("text/plain"), col.dataset.col);
+    });
+    board.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      var card = btn.closest(".card");
+      if (!card) return;
+      var id = card.dataset.id, act = btn.dataset.act;
+      if (act === "edit") openModal(state.cards.filter(function (c) { return c.id === id; })[0]);
+      else if (act === "del") removeCard(id);
+      else if (act === "left") moveInScope(id, -1);
+      else if (act === "right") moveInScope(id, 1);
+    });
+    board.addEventListener("keydown", function (e) {
+      var card = e.target.closest(".card");
+      if (!card || e.target !== card) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); moveInScope(card.dataset.id, -1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); moveInScope(card.dataset.id, 1); }
+      else if (e.key === "Enter") { e.preventDefault(); openModal(state.cards.filter(function (c) { return c.id === card.dataset.id; })[0]); }
+    });
+    board.addEventListener("submit", function (e) {
+      var f = e.target.closest(".quick");
+      if (!f) return;
+      e.preventDefault();
+      var title = f.querySelector('input[name="title"]').value.trim();
+      if (!title) { f.querySelector('input[name="title"]').focus(); return; }
+      state.cards.push(normalize({
+        id: uid(), title: title, amount: num(f.querySelector('input[name="amount"]').value),
+        col: f.dataset.col, month: state.month === "all" ? 1 : state.month, freq: "one", due: "", paid: 0, notes: ""
+      }));
+      save(); render(); countEdit();
+      var again = document.querySelector('.quick[data-col="' + f.dataset.col + '"] input[name="title"]');
+      if (again) again.focus();
+      toast("Card added");
+    });
+  }
+
+  /* ---------- boot ---------- */
+  load();
+  initSelects();
+  applyTheme();
+  $("#taxRate").value = state.taxRate;
+  $("#monthSel").value = "all";
+  bind();
+  renderLicenseUI();
+  render();
+})();
+</script>
+</body>
+</html>
